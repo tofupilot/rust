@@ -127,6 +127,14 @@ fn tls_config(config: &ClientConfig) -> rustls::ClientConfig {
         .with_no_client_auth()
 }
 
+/// Apply the configured DNS resolver, if any, to a client builder.
+fn with_dns_resolver(builder: reqwest::ClientBuilder, config: &ClientConfig) -> reqwest::ClientBuilder {
+    match &config.dns_resolver {
+        Some(resolver) => builder.dns_resolver(resolver.clone()),
+        None => builder,
+    }
+}
+
 impl TofuPilot {
     /// Create a new client with the given API key.
     pub fn new(api_key: impl Into<String>) -> Self {
@@ -135,7 +143,7 @@ impl TofuPilot {
 
     /// Create a new client with full configuration.
     pub fn with_config(config: ClientConfig) -> Self {
-        let http = reqwest::Client::builder()
+        let http = with_dns_resolver(reqwest::Client::builder(), &config)
             .timeout(config.timeout)
             .tls_backend_preconfigured(tls_config(&config))
             .build()
@@ -148,20 +156,22 @@ impl TofuPilot {
     ///
     /// For transport settings the config does not cover, such as client
     /// certificates or a proxy. The supplied client owns its TLS setup, so a
-    /// certificate added to the config is NOT applied to it. Base URL,
-    /// timeout, retries, hooks, and authentication still come from the config.
+    /// certificate or DNS resolver added to the config is NOT applied to it.
+    /// Base URL, timeout, retries, hooks, and authentication still come from
+    /// the config.
     ///
     /// The separate client for presigned attachment URLs is still built here
     /// and does trust the config's certificates — that storage host sits
     /// behind the same CA on self-hosted deployments. A caller whose own
     /// client carries trust the config lacks must add it to the config too, or
-    /// attachment transfers fail while API calls succeed.
+    /// attachment transfers fail while API calls succeed. It uses the config's
+    /// DNS resolver too.
     pub fn with_client(config: ClientConfig, http: reqwest::Client) -> Self {
         // Presigned storage transfers are not given `config.timeout`: that is an
         // overall budget suited to API calls, and it would cut large attachment
         // transfers mid-flight. A connect timeout still fails a dead endpoint
         // rather than hanging on the handshake forever.
-        let http_external = reqwest::Client::builder()
+        let http_external = with_dns_resolver(reqwest::Client::builder(), &config)
             .connect_timeout(EXTERNAL_CONNECT_TIMEOUT)
             .tls_backend_preconfigured(tls_config(&config))
             .build()
