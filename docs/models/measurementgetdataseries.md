@@ -5,9 +5,9 @@
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `data` | `Vec<f64>` | :heavy_check_mark: | N/A |
-| `units` | `Option<String>` | :heavy_minus_sign: | N/A |
-| `name` | `NullableField<String>` | :heavy_minus_sign: | N/A |
-| `description` | `NullableField<String>` | :heavy_minus_sign: | N/A |
-| `validators` | `NullableField<Vec<MeasurementGetDataSeriesValidators>>` | :heavy_minus_sign: | N/A |
-| `aggregations` | `NullableField<Vec<MeasurementGetDataSeriesAggregations>>` | :heavy_minus_sign: | N/A |
+| `data` | `Vec<f64>` | :heavy_check_mark: | Array of numeric data points for this axis. |
+| `units` | `Option<String>` | :heavy_minus_sign: | Units of this axis. |
+| `name` | `NullableField<String>` | :heavy_minus_sign: | Name of this axis. |
+| `description` | `NullableField<String>` | :heavy_minus_sign: | Description of this axis. |
+| `validators` | `NullableField<Vec<MeasurementGetDataSeriesValidators>>` | :heavy_minus_sign: | Validators for this axis. |
+| `aggregations` | `NullableField<Vec<MeasurementGetDataSeriesAggregations>>` | :heavy_minus_sign: | Aggregations computed over this axis. |

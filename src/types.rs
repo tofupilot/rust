@@ -6399,6 +6399,1007 @@ impl RunGetAggregationsBuilder {
 
 /// Validator result with outcome and comparison details.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetXAxisValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl RunGetXAxisValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetXAxisValidatorsBuilder {
+        RunGetXAxisValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetXAxisValidators`].
+#[derive(Debug, Default)]
+pub struct RunGetXAxisValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl RunGetXAxisValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetXAxisValidators, String> {
+        Ok(RunGetXAxisValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetXAxisAggregationsValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl RunGetXAxisAggregationsValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetXAxisAggregationsValidatorsBuilder {
+        RunGetXAxisAggregationsValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetXAxisAggregationsValidators`].
+#[derive(Debug, Default)]
+pub struct RunGetXAxisAggregationsValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl RunGetXAxisAggregationsValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetXAxisAggregationsValidators, String> {
+        Ok(RunGetXAxisAggregationsValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Aggregation result with computed value and optional validators.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetXAxisAggregations {
+    /// Unique identifier for the aggregation.
+    pub id: String,
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    #[serde(rename = "type")]
+    pub r#type: String,
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<Outcome>,
+    /// Computed aggregation value. Type depends on aggregation type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<serde_json::Value>,
+    /// Unit of measurement for the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub unit: NullableField<String>,
+    /// Validators applied to the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<RunGetXAxisAggregationsValidators>>,
+}
+
+impl RunGetXAxisAggregations {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetXAxisAggregationsBuilder {
+        RunGetXAxisAggregationsBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetXAxisAggregations`].
+#[derive(Debug, Default)]
+pub struct RunGetXAxisAggregationsBuilder {
+    id: Option<String>,
+    r#type: Option<String>,
+    outcome: Option<Outcome>,
+    value: Option<serde_json::Value>,
+    unit: NullableField<String>,
+    validators: NullableField<Vec<RunGetXAxisAggregationsValidators>>,
+}
+
+impl RunGetXAxisAggregationsBuilder {
+    /// Set the `id` field.
+    ///
+    /// Unique identifier for the aggregation.
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    /// Set the `type` field.
+    ///
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    pub fn r#type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Set the `outcome` field.
+    ///
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `value` field.
+    ///
+    /// Computed aggregation value. Type depends on aggregation type.
+    pub fn value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Set the `unit` field.
+    ///
+    /// Unit of measurement for the aggregated value.
+    pub fn unit(mut self, value: impl Into<String>) -> Self {
+        self.unit = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `unit` to null.
+    pub fn unit_null(mut self) -> Self {
+        self.unit = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators applied to the aggregated value.
+    pub fn validators(mut self, value: impl Into<Vec<RunGetXAxisAggregationsValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetXAxisAggregations, String> {
+        Ok(RunGetXAxisAggregations {
+            id: self.id
+                .ok_or_else(|| "missing required field: id".to_string())?,
+            r#type: self.r#type
+                .ok_or_else(|| "missing required field: type".to_string())?,
+            outcome: self.outcome,
+            value: self.value,
+            unit: self.unit,
+            validators: self.validators,
+        })
+    }
+}
+
+/// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetXAxis {
+    /// Array of numeric data points for this axis.
+    #[serde(default)]
+    pub data: Vec<f64>,
+    /// Units of this axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+    /// Name of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub name: NullableField<String>,
+    /// Description of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub description: NullableField<String>,
+    /// Validators for this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<RunGetXAxisValidators>>,
+    /// Aggregations computed over this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub aggregations: NullableField<Vec<RunGetXAxisAggregations>>,
+}
+
+impl RunGetXAxis {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetXAxisBuilder {
+        RunGetXAxisBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetXAxis`].
+#[derive(Debug, Default)]
+pub struct RunGetXAxisBuilder {
+    data: Option<Vec<f64>>,
+    units: Option<String>,
+    name: NullableField<String>,
+    description: NullableField<String>,
+    validators: NullableField<Vec<RunGetXAxisValidators>>,
+    aggregations: NullableField<Vec<RunGetXAxisAggregations>>,
+}
+
+impl RunGetXAxisBuilder {
+    /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
+    pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Set the `units` field.
+    ///
+    /// Units of this axis.
+    pub fn units(mut self, value: impl Into<String>) -> Self {
+        self.units = Some(value.into());
+        self
+    }
+
+    /// Set the `name` field.
+    ///
+    /// Name of this axis.
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `name` to null.
+    pub fn name_null(mut self) -> Self {
+        self.name = NullableField::Null;
+        self
+    }
+
+    /// Set the `description` field.
+    ///
+    /// Description of this axis.
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `description` to null.
+    pub fn description_null(mut self) -> Self {
+        self.description = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
+    pub fn validators(mut self, value: impl Into<Vec<RunGetXAxisValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
+    pub fn aggregations(mut self, value: impl Into<Vec<RunGetXAxisAggregations>>) -> Self {
+        self.aggregations = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `aggregations` to null.
+    pub fn aggregations_null(mut self) -> Self {
+        self.aggregations = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetXAxis, String> {
+        Ok(RunGetXAxis {
+            data: self.data.unwrap_or_default(),
+            units: self.units,
+            name: self.name,
+            description: self.description,
+            validators: self.validators,
+            aggregations: self.aggregations,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetYAxisValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl RunGetYAxisValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetYAxisValidatorsBuilder {
+        RunGetYAxisValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetYAxisValidators`].
+#[derive(Debug, Default)]
+pub struct RunGetYAxisValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl RunGetYAxisValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetYAxisValidators, String> {
+        Ok(RunGetYAxisValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetYAxisAggregationsValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl RunGetYAxisAggregationsValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetYAxisAggregationsValidatorsBuilder {
+        RunGetYAxisAggregationsValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetYAxisAggregationsValidators`].
+#[derive(Debug, Default)]
+pub struct RunGetYAxisAggregationsValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl RunGetYAxisAggregationsValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetYAxisAggregationsValidators, String> {
+        Ok(RunGetYAxisAggregationsValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Aggregation result with computed value and optional validators.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetYAxisAggregations {
+    /// Unique identifier for the aggregation.
+    pub id: String,
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    #[serde(rename = "type")]
+    pub r#type: String,
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<Outcome>,
+    /// Computed aggregation value. Type depends on aggregation type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<serde_json::Value>,
+    /// Unit of measurement for the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub unit: NullableField<String>,
+    /// Validators applied to the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<RunGetYAxisAggregationsValidators>>,
+}
+
+impl RunGetYAxisAggregations {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetYAxisAggregationsBuilder {
+        RunGetYAxisAggregationsBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetYAxisAggregations`].
+#[derive(Debug, Default)]
+pub struct RunGetYAxisAggregationsBuilder {
+    id: Option<String>,
+    r#type: Option<String>,
+    outcome: Option<Outcome>,
+    value: Option<serde_json::Value>,
+    unit: NullableField<String>,
+    validators: NullableField<Vec<RunGetYAxisAggregationsValidators>>,
+}
+
+impl RunGetYAxisAggregationsBuilder {
+    /// Set the `id` field.
+    ///
+    /// Unique identifier for the aggregation.
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    /// Set the `type` field.
+    ///
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    pub fn r#type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Set the `outcome` field.
+    ///
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `value` field.
+    ///
+    /// Computed aggregation value. Type depends on aggregation type.
+    pub fn value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Set the `unit` field.
+    ///
+    /// Unit of measurement for the aggregated value.
+    pub fn unit(mut self, value: impl Into<String>) -> Self {
+        self.unit = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `unit` to null.
+    pub fn unit_null(mut self) -> Self {
+        self.unit = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators applied to the aggregated value.
+    pub fn validators(mut self, value: impl Into<Vec<RunGetYAxisAggregationsValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetYAxisAggregations, String> {
+        Ok(RunGetYAxisAggregations {
+            id: self.id
+                .ok_or_else(|| "missing required field: id".to_string())?,
+            r#type: self.r#type
+                .ok_or_else(|| "missing required field: type".to_string())?,
+            outcome: self.outcome,
+            value: self.value,
+            unit: self.unit,
+            validators: self.validators,
+        })
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct RunGetYAxis {
+    /// Array of numeric data points for this axis.
+    #[serde(default)]
+    pub data: Vec<f64>,
+    /// Units of this axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+    /// Name of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub name: NullableField<String>,
+    /// Description of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub description: NullableField<String>,
+    /// Validators for this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<RunGetYAxisValidators>>,
+    /// Aggregations computed over this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub aggregations: NullableField<Vec<RunGetYAxisAggregations>>,
+}
+
+impl RunGetYAxis {
+    /// Create a builder for this type.
+    pub fn builder() -> RunGetYAxisBuilder {
+        RunGetYAxisBuilder::default()
+    }
+}
+
+/// Builder for [`RunGetYAxis`].
+#[derive(Debug, Default)]
+pub struct RunGetYAxisBuilder {
+    data: Option<Vec<f64>>,
+    units: Option<String>,
+    name: NullableField<String>,
+    description: NullableField<String>,
+    validators: NullableField<Vec<RunGetYAxisValidators>>,
+    aggregations: NullableField<Vec<RunGetYAxisAggregations>>,
+}
+
+impl RunGetYAxisBuilder {
+    /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
+    pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Set the `units` field.
+    ///
+    /// Units of this axis.
+    pub fn units(mut self, value: impl Into<String>) -> Self {
+        self.units = Some(value.into());
+        self
+    }
+
+    /// Set the `name` field.
+    ///
+    /// Name of this axis.
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `name` to null.
+    pub fn name_null(mut self) -> Self {
+        self.name = NullableField::Null;
+        self
+    }
+
+    /// Set the `description` field.
+    ///
+    /// Description of this axis.
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `description` to null.
+    pub fn description_null(mut self) -> Self {
+        self.description = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
+    pub fn validators(mut self, value: impl Into<Vec<RunGetYAxisValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
+    pub fn aggregations(mut self, value: impl Into<Vec<RunGetYAxisAggregations>>) -> Self {
+        self.aggregations = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `aggregations` to null.
+    pub fn aggregations_null(mut self) -> Self {
+        self.aggregations = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<RunGetYAxis, String> {
+        Ok(RunGetYAxis {
+            data: self.data.unwrap_or_default(),
+            units: self.units,
+            name: self.name,
+            description: self.description,
+            validators: self.validators,
+            aggregations: self.aggregations,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RunGetDataSeriesValidators {
     /// Validation result: PASS, FAIL, or UNSET.
     pub outcome: Outcome,
@@ -6773,22 +7774,22 @@ impl RunGetDataSeriesAggregationsBuilder {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct RunGetDataSeries {
-    /// Array of numeric data points for this series.
+    /// Array of numeric data points for this axis.
     #[serde(default)]
     pub data: Vec<f64>,
-    /// Unit for this data series.
+    /// Units of this axis.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub units: Option<String>,
-    /// Name of this data series.
+    /// Name of this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub name: NullableField<String>,
-    /// Description of this data series.
+    /// Description of this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub description: NullableField<String>,
-    /// Validators for this data series.
+    /// Validators for this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub validators: NullableField<Vec<RunGetDataSeriesValidators>>,
-    /// Aggregations computed over this data series.
+    /// Aggregations computed over this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub aggregations: NullableField<Vec<RunGetDataSeriesAggregations>>,
 }
@@ -6814,7 +7815,7 @@ pub struct RunGetDataSeriesBuilder {
 impl RunGetDataSeriesBuilder {
     /// Set the `data` field.
     ///
-    /// Array of numeric data points for this series.
+    /// Array of numeric data points for this axis.
     pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
         self.data = Some(value.into());
         self
@@ -6822,7 +7823,7 @@ impl RunGetDataSeriesBuilder {
 
     /// Set the `units` field.
     ///
-    /// Unit for this data series.
+    /// Units of this axis.
     pub fn units(mut self, value: impl Into<String>) -> Self {
         self.units = Some(value.into());
         self
@@ -6830,7 +7831,7 @@ impl RunGetDataSeriesBuilder {
 
     /// Set the `name` field.
     ///
-    /// Name of this data series.
+    /// Name of this axis.
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = NullableField::Value(value.into());
         self
@@ -6844,7 +7845,7 @@ impl RunGetDataSeriesBuilder {
 
     /// Set the `description` field.
     ///
-    /// Description of this data series.
+    /// Description of this axis.
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = NullableField::Value(value.into());
         self
@@ -6858,7 +7859,7 @@ impl RunGetDataSeriesBuilder {
 
     /// Set the `validators` field.
     ///
-    /// Validators for this data series.
+    /// Validators for this axis.
     pub fn validators(mut self, value: impl Into<Vec<RunGetDataSeriesValidators>>) -> Self {
         self.validators = NullableField::Value(value.into());
         self
@@ -6872,7 +7873,7 @@ impl RunGetDataSeriesBuilder {
 
     /// Set the `aggregations` field.
     ///
-    /// Aggregations computed over this data series.
+    /// Aggregations computed over this axis.
     pub fn aggregations(mut self, value: impl Into<Vec<RunGetDataSeriesAggregations>>) -> Self {
         self.aggregations = NullableField::Value(value.into());
         self
@@ -6917,7 +7918,14 @@ pub struct RunGetMeasurements {
     /// The actual measured value.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub measured_value: Option<serde_json::Value>,
-    /// Multi-dimensional measurement data series.
+    /// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub x_axis: NullableField<RunGetXAxis>,
+    /// Y axis series of a multi-dimensional measurement, in the order they were sent. Absent on other measurements.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub y_axis: Option<Vec<RunGetYAxis>>,
+    /// Use x_axis and y_axis instead. The same series as one list: the X axis first when there is one, then the Y series.
+    #[deprecated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub data_series: Option<Vec<RunGetDataSeries>>,
 }
@@ -6939,6 +7947,8 @@ pub struct RunGetMeasurementsBuilder {
     validators: Option<Vec<RunGetValidators>>,
     aggregations: NullableField<Vec<RunGetAggregations>>,
     measured_value: Option<serde_json::Value>,
+    x_axis: NullableField<RunGetXAxis>,
+    y_axis: Option<Vec<RunGetYAxis>>,
     data_series: Option<Vec<RunGetDataSeries>>,
 }
 
@@ -7011,15 +8021,39 @@ impl RunGetMeasurementsBuilder {
         self
     }
 
+    /// Set the `x_axis` field.
+    ///
+    /// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+    pub fn x_axis(mut self, value: impl Into<RunGetXAxis>) -> Self {
+        self.x_axis = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `x_axis` to null.
+    pub fn x_axis_null(mut self) -> Self {
+        self.x_axis = NullableField::Null;
+        self
+    }
+
+    /// Set the `y_axis` field.
+    ///
+    /// Y axis series of a multi-dimensional measurement, in the order they were sent. Absent on other measurements.
+    pub fn y_axis(mut self, value: impl Into<Vec<RunGetYAxis>>) -> Self {
+        self.y_axis = Some(value.into());
+        self
+    }
+
     /// Set the `data_series` field.
     ///
-    /// Multi-dimensional measurement data series.
+    /// Use x_axis and y_axis instead. The same series as one list: the X axis first when there is one, then the Y series.
+    #[deprecated]
     pub fn data_series(mut self, value: impl Into<Vec<RunGetDataSeries>>) -> Self {
         self.data_series = Some(value.into());
         self
     }
 
     /// Build the struct. Returns an error message if required fields are missing.
+    #[allow(deprecated)]
     pub fn build(self) -> std::result::Result<RunGetMeasurements, String> {
         Ok(RunGetMeasurements {
             id: self.id
@@ -7032,6 +8066,8 @@ impl RunGetMeasurementsBuilder {
             validators: self.validators,
             aggregations: self.aggregations,
             measured_value: self.measured_value,
+            x_axis: self.x_axis,
+            y_axis: self.y_axis,
             data_series: self.data_series,
         })
     }
@@ -15917,6 +16953,1007 @@ impl PhaseGetAggregationsBuilder {
 
 /// Validator result with outcome and comparison details.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetXAxisValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl PhaseGetXAxisValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetXAxisValidatorsBuilder {
+        PhaseGetXAxisValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetXAxisValidators`].
+#[derive(Debug, Default)]
+pub struct PhaseGetXAxisValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl PhaseGetXAxisValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetXAxisValidators, String> {
+        Ok(PhaseGetXAxisValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetXAxisAggregationsValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl PhaseGetXAxisAggregationsValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetXAxisAggregationsValidatorsBuilder {
+        PhaseGetXAxisAggregationsValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetXAxisAggregationsValidators`].
+#[derive(Debug, Default)]
+pub struct PhaseGetXAxisAggregationsValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl PhaseGetXAxisAggregationsValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetXAxisAggregationsValidators, String> {
+        Ok(PhaseGetXAxisAggregationsValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Aggregation result with computed value and optional validators.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetXAxisAggregations {
+    /// Unique identifier for the aggregation.
+    pub id: String,
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    #[serde(rename = "type")]
+    pub r#type: String,
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<Outcome>,
+    /// Computed aggregation value. Type depends on aggregation type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<serde_json::Value>,
+    /// Unit of measurement for the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub unit: NullableField<String>,
+    /// Validators applied to the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<PhaseGetXAxisAggregationsValidators>>,
+}
+
+impl PhaseGetXAxisAggregations {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetXAxisAggregationsBuilder {
+        PhaseGetXAxisAggregationsBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetXAxisAggregations`].
+#[derive(Debug, Default)]
+pub struct PhaseGetXAxisAggregationsBuilder {
+    id: Option<String>,
+    r#type: Option<String>,
+    outcome: Option<Outcome>,
+    value: Option<serde_json::Value>,
+    unit: NullableField<String>,
+    validators: NullableField<Vec<PhaseGetXAxisAggregationsValidators>>,
+}
+
+impl PhaseGetXAxisAggregationsBuilder {
+    /// Set the `id` field.
+    ///
+    /// Unique identifier for the aggregation.
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    /// Set the `type` field.
+    ///
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    pub fn r#type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Set the `outcome` field.
+    ///
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `value` field.
+    ///
+    /// Computed aggregation value. Type depends on aggregation type.
+    pub fn value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Set the `unit` field.
+    ///
+    /// Unit of measurement for the aggregated value.
+    pub fn unit(mut self, value: impl Into<String>) -> Self {
+        self.unit = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `unit` to null.
+    pub fn unit_null(mut self) -> Self {
+        self.unit = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators applied to the aggregated value.
+    pub fn validators(mut self, value: impl Into<Vec<PhaseGetXAxisAggregationsValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetXAxisAggregations, String> {
+        Ok(PhaseGetXAxisAggregations {
+            id: self.id
+                .ok_or_else(|| "missing required field: id".to_string())?,
+            r#type: self.r#type
+                .ok_or_else(|| "missing required field: type".to_string())?,
+            outcome: self.outcome,
+            value: self.value,
+            unit: self.unit,
+            validators: self.validators,
+        })
+    }
+}
+
+/// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetXAxis {
+    /// Array of numeric data points for this axis.
+    #[serde(default)]
+    pub data: Vec<f64>,
+    /// Units of this axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+    /// Name of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub name: NullableField<String>,
+    /// Description of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub description: NullableField<String>,
+    /// Validators for this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<PhaseGetXAxisValidators>>,
+    /// Aggregations computed over this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub aggregations: NullableField<Vec<PhaseGetXAxisAggregations>>,
+}
+
+impl PhaseGetXAxis {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetXAxisBuilder {
+        PhaseGetXAxisBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetXAxis`].
+#[derive(Debug, Default)]
+pub struct PhaseGetXAxisBuilder {
+    data: Option<Vec<f64>>,
+    units: Option<String>,
+    name: NullableField<String>,
+    description: NullableField<String>,
+    validators: NullableField<Vec<PhaseGetXAxisValidators>>,
+    aggregations: NullableField<Vec<PhaseGetXAxisAggregations>>,
+}
+
+impl PhaseGetXAxisBuilder {
+    /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
+    pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Set the `units` field.
+    ///
+    /// Units of this axis.
+    pub fn units(mut self, value: impl Into<String>) -> Self {
+        self.units = Some(value.into());
+        self
+    }
+
+    /// Set the `name` field.
+    ///
+    /// Name of this axis.
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `name` to null.
+    pub fn name_null(mut self) -> Self {
+        self.name = NullableField::Null;
+        self
+    }
+
+    /// Set the `description` field.
+    ///
+    /// Description of this axis.
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `description` to null.
+    pub fn description_null(mut self) -> Self {
+        self.description = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
+    pub fn validators(mut self, value: impl Into<Vec<PhaseGetXAxisValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
+    pub fn aggregations(mut self, value: impl Into<Vec<PhaseGetXAxisAggregations>>) -> Self {
+        self.aggregations = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `aggregations` to null.
+    pub fn aggregations_null(mut self) -> Self {
+        self.aggregations = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetXAxis, String> {
+        Ok(PhaseGetXAxis {
+            data: self.data.unwrap_or_default(),
+            units: self.units,
+            name: self.name,
+            description: self.description,
+            validators: self.validators,
+            aggregations: self.aggregations,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetYAxisValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl PhaseGetYAxisValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetYAxisValidatorsBuilder {
+        PhaseGetYAxisValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetYAxisValidators`].
+#[derive(Debug, Default)]
+pub struct PhaseGetYAxisValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl PhaseGetYAxisValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetYAxisValidators, String> {
+        Ok(PhaseGetYAxisValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetYAxisAggregationsValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl PhaseGetYAxisAggregationsValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetYAxisAggregationsValidatorsBuilder {
+        PhaseGetYAxisAggregationsValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetYAxisAggregationsValidators`].
+#[derive(Debug, Default)]
+pub struct PhaseGetYAxisAggregationsValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl PhaseGetYAxisAggregationsValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetYAxisAggregationsValidators, String> {
+        Ok(PhaseGetYAxisAggregationsValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Aggregation result with computed value and optional validators.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetYAxisAggregations {
+    /// Unique identifier for the aggregation.
+    pub id: String,
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    #[serde(rename = "type")]
+    pub r#type: String,
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<Outcome>,
+    /// Computed aggregation value. Type depends on aggregation type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<serde_json::Value>,
+    /// Unit of measurement for the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub unit: NullableField<String>,
+    /// Validators applied to the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<PhaseGetYAxisAggregationsValidators>>,
+}
+
+impl PhaseGetYAxisAggregations {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetYAxisAggregationsBuilder {
+        PhaseGetYAxisAggregationsBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetYAxisAggregations`].
+#[derive(Debug, Default)]
+pub struct PhaseGetYAxisAggregationsBuilder {
+    id: Option<String>,
+    r#type: Option<String>,
+    outcome: Option<Outcome>,
+    value: Option<serde_json::Value>,
+    unit: NullableField<String>,
+    validators: NullableField<Vec<PhaseGetYAxisAggregationsValidators>>,
+}
+
+impl PhaseGetYAxisAggregationsBuilder {
+    /// Set the `id` field.
+    ///
+    /// Unique identifier for the aggregation.
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    /// Set the `type` field.
+    ///
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    pub fn r#type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Set the `outcome` field.
+    ///
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `value` field.
+    ///
+    /// Computed aggregation value. Type depends on aggregation type.
+    pub fn value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Set the `unit` field.
+    ///
+    /// Unit of measurement for the aggregated value.
+    pub fn unit(mut self, value: impl Into<String>) -> Self {
+        self.unit = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `unit` to null.
+    pub fn unit_null(mut self) -> Self {
+        self.unit = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators applied to the aggregated value.
+    pub fn validators(mut self, value: impl Into<Vec<PhaseGetYAxisAggregationsValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetYAxisAggregations, String> {
+        Ok(PhaseGetYAxisAggregations {
+            id: self.id
+                .ok_or_else(|| "missing required field: id".to_string())?,
+            r#type: self.r#type
+                .ok_or_else(|| "missing required field: type".to_string())?,
+            outcome: self.outcome,
+            value: self.value,
+            unit: self.unit,
+            validators: self.validators,
+        })
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct PhaseGetYAxis {
+    /// Array of numeric data points for this axis.
+    #[serde(default)]
+    pub data: Vec<f64>,
+    /// Units of this axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+    /// Name of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub name: NullableField<String>,
+    /// Description of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub description: NullableField<String>,
+    /// Validators for this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<PhaseGetYAxisValidators>>,
+    /// Aggregations computed over this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub aggregations: NullableField<Vec<PhaseGetYAxisAggregations>>,
+}
+
+impl PhaseGetYAxis {
+    /// Create a builder for this type.
+    pub fn builder() -> PhaseGetYAxisBuilder {
+        PhaseGetYAxisBuilder::default()
+    }
+}
+
+/// Builder for [`PhaseGetYAxis`].
+#[derive(Debug, Default)]
+pub struct PhaseGetYAxisBuilder {
+    data: Option<Vec<f64>>,
+    units: Option<String>,
+    name: NullableField<String>,
+    description: NullableField<String>,
+    validators: NullableField<Vec<PhaseGetYAxisValidators>>,
+    aggregations: NullableField<Vec<PhaseGetYAxisAggregations>>,
+}
+
+impl PhaseGetYAxisBuilder {
+    /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
+    pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Set the `units` field.
+    ///
+    /// Units of this axis.
+    pub fn units(mut self, value: impl Into<String>) -> Self {
+        self.units = Some(value.into());
+        self
+    }
+
+    /// Set the `name` field.
+    ///
+    /// Name of this axis.
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `name` to null.
+    pub fn name_null(mut self) -> Self {
+        self.name = NullableField::Null;
+        self
+    }
+
+    /// Set the `description` field.
+    ///
+    /// Description of this axis.
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `description` to null.
+    pub fn description_null(mut self) -> Self {
+        self.description = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
+    pub fn validators(mut self, value: impl Into<Vec<PhaseGetYAxisValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
+    pub fn aggregations(mut self, value: impl Into<Vec<PhaseGetYAxisAggregations>>) -> Self {
+        self.aggregations = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `aggregations` to null.
+    pub fn aggregations_null(mut self) -> Self {
+        self.aggregations = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<PhaseGetYAxis, String> {
+        Ok(PhaseGetYAxis {
+            data: self.data.unwrap_or_default(),
+            units: self.units,
+            name: self.name,
+            description: self.description,
+            validators: self.validators,
+            aggregations: self.aggregations,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PhaseGetDataSeriesValidators {
     /// Validation result: PASS, FAIL, or UNSET.
     pub outcome: Outcome,
@@ -16291,16 +18328,22 @@ impl PhaseGetDataSeriesAggregationsBuilder {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct PhaseGetDataSeries {
+    /// Array of numeric data points for this axis.
     #[serde(default)]
     pub data: Vec<f64>,
+    /// Units of this axis.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub units: Option<String>,
+    /// Name of this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub name: NullableField<String>,
+    /// Description of this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub description: NullableField<String>,
+    /// Validators for this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub validators: NullableField<Vec<PhaseGetDataSeriesValidators>>,
+    /// Aggregations computed over this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub aggregations: NullableField<Vec<PhaseGetDataSeriesAggregations>>,
 }
@@ -16325,18 +18368,24 @@ pub struct PhaseGetDataSeriesBuilder {
 
 impl PhaseGetDataSeriesBuilder {
     /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
     pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
         self.data = Some(value.into());
         self
     }
 
     /// Set the `units` field.
+    ///
+    /// Units of this axis.
     pub fn units(mut self, value: impl Into<String>) -> Self {
         self.units = Some(value.into());
         self
     }
 
     /// Set the `name` field.
+    ///
+    /// Name of this axis.
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = NullableField::Value(value.into());
         self
@@ -16349,6 +18398,8 @@ impl PhaseGetDataSeriesBuilder {
     }
 
     /// Set the `description` field.
+    ///
+    /// Description of this axis.
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = NullableField::Value(value.into());
         self
@@ -16361,6 +18412,8 @@ impl PhaseGetDataSeriesBuilder {
     }
 
     /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
     pub fn validators(mut self, value: impl Into<Vec<PhaseGetDataSeriesValidators>>) -> Self {
         self.validators = NullableField::Value(value.into());
         self
@@ -16373,6 +18426,8 @@ impl PhaseGetDataSeriesBuilder {
     }
 
     /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
     pub fn aggregations(mut self, value: impl Into<Vec<PhaseGetDataSeriesAggregations>>) -> Self {
         self.aggregations = NullableField::Value(value.into());
         self
@@ -16410,6 +18465,14 @@ pub struct PhaseGetMeasurements {
     pub aggregations: NullableField<Vec<PhaseGetAggregations>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub measured_value: Option<serde_json::Value>,
+    /// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub x_axis: NullableField<PhaseGetXAxis>,
+    /// Y axis series of a multi-dimensional measurement, in the order they were sent. Absent on other measurements.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub y_axis: Option<Vec<PhaseGetYAxis>>,
+    /// Use x_axis and y_axis instead. The same series as one list: the X axis first when there is one, then the Y series.
+    #[deprecated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub data_series: Option<Vec<PhaseGetDataSeries>>,
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
@@ -16433,6 +18496,8 @@ pub struct PhaseGetMeasurementsBuilder {
     validators: Option<Vec<PhaseGetValidators>>,
     aggregations: NullableField<Vec<PhaseGetAggregations>>,
     measured_value: Option<serde_json::Value>,
+    x_axis: NullableField<PhaseGetXAxis>,
+    y_axis: Option<Vec<PhaseGetYAxis>>,
     data_series: Option<Vec<PhaseGetDataSeries>>,
     docstring: NullableField<String>,
 }
@@ -16492,7 +18557,32 @@ impl PhaseGetMeasurementsBuilder {
         self
     }
 
+    /// Set the `x_axis` field.
+    ///
+    /// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+    pub fn x_axis(mut self, value: impl Into<PhaseGetXAxis>) -> Self {
+        self.x_axis = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `x_axis` to null.
+    pub fn x_axis_null(mut self) -> Self {
+        self.x_axis = NullableField::Null;
+        self
+    }
+
+    /// Set the `y_axis` field.
+    ///
+    /// Y axis series of a multi-dimensional measurement, in the order they were sent. Absent on other measurements.
+    pub fn y_axis(mut self, value: impl Into<Vec<PhaseGetYAxis>>) -> Self {
+        self.y_axis = Some(value.into());
+        self
+    }
+
     /// Set the `data_series` field.
+    ///
+    /// Use x_axis and y_axis instead. The same series as one list: the X axis first when there is one, then the Y series.
+    #[deprecated]
     pub fn data_series(mut self, value: impl Into<Vec<PhaseGetDataSeries>>) -> Self {
         self.data_series = Some(value.into());
         self
@@ -16511,6 +18601,7 @@ impl PhaseGetMeasurementsBuilder {
     }
 
     /// Build the struct. Returns an error message if required fields are missing.
+    #[allow(deprecated)]
     pub fn build(self) -> std::result::Result<PhaseGetMeasurements, String> {
         Ok(PhaseGetMeasurements {
             id: self.id
@@ -16523,6 +18614,8 @@ impl PhaseGetMeasurementsBuilder {
             validators: self.validators,
             aggregations: self.aggregations,
             measured_value: self.measured_value,
+            x_axis: self.x_axis,
+            y_axis: self.y_axis,
             data_series: self.data_series,
             docstring: self.docstring,
         })
@@ -17771,6 +19864,1007 @@ impl MeasurementGetAggregationsBuilder {
 
 /// Validator result with outcome and comparison details.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetXAxisValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl MeasurementGetXAxisValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetXAxisValidatorsBuilder {
+        MeasurementGetXAxisValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetXAxisValidators`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetXAxisValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl MeasurementGetXAxisValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetXAxisValidators, String> {
+        Ok(MeasurementGetXAxisValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetXAxisAggregationsValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl MeasurementGetXAxisAggregationsValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetXAxisAggregationsValidatorsBuilder {
+        MeasurementGetXAxisAggregationsValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetXAxisAggregationsValidators`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetXAxisAggregationsValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl MeasurementGetXAxisAggregationsValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetXAxisAggregationsValidators, String> {
+        Ok(MeasurementGetXAxisAggregationsValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Aggregation result with computed value and optional validators.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetXAxisAggregations {
+    /// Unique identifier for the aggregation.
+    pub id: String,
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    #[serde(rename = "type")]
+    pub r#type: String,
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<Outcome>,
+    /// Computed aggregation value. Type depends on aggregation type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<serde_json::Value>,
+    /// Unit of measurement for the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub unit: NullableField<String>,
+    /// Validators applied to the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<MeasurementGetXAxisAggregationsValidators>>,
+}
+
+impl MeasurementGetXAxisAggregations {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetXAxisAggregationsBuilder {
+        MeasurementGetXAxisAggregationsBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetXAxisAggregations`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetXAxisAggregationsBuilder {
+    id: Option<String>,
+    r#type: Option<String>,
+    outcome: Option<Outcome>,
+    value: Option<serde_json::Value>,
+    unit: NullableField<String>,
+    validators: NullableField<Vec<MeasurementGetXAxisAggregationsValidators>>,
+}
+
+impl MeasurementGetXAxisAggregationsBuilder {
+    /// Set the `id` field.
+    ///
+    /// Unique identifier for the aggregation.
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    /// Set the `type` field.
+    ///
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    pub fn r#type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Set the `outcome` field.
+    ///
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `value` field.
+    ///
+    /// Computed aggregation value. Type depends on aggregation type.
+    pub fn value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Set the `unit` field.
+    ///
+    /// Unit of measurement for the aggregated value.
+    pub fn unit(mut self, value: impl Into<String>) -> Self {
+        self.unit = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `unit` to null.
+    pub fn unit_null(mut self) -> Self {
+        self.unit = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators applied to the aggregated value.
+    pub fn validators(mut self, value: impl Into<Vec<MeasurementGetXAxisAggregationsValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetXAxisAggregations, String> {
+        Ok(MeasurementGetXAxisAggregations {
+            id: self.id
+                .ok_or_else(|| "missing required field: id".to_string())?,
+            r#type: self.r#type
+                .ok_or_else(|| "missing required field: type".to_string())?,
+            outcome: self.outcome,
+            value: self.value,
+            unit: self.unit,
+            validators: self.validators,
+        })
+    }
+}
+
+/// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetXAxis {
+    /// Array of numeric data points for this axis.
+    #[serde(default)]
+    pub data: Vec<f64>,
+    /// Units of this axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+    /// Name of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub name: NullableField<String>,
+    /// Description of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub description: NullableField<String>,
+    /// Validators for this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<MeasurementGetXAxisValidators>>,
+    /// Aggregations computed over this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub aggregations: NullableField<Vec<MeasurementGetXAxisAggregations>>,
+}
+
+impl MeasurementGetXAxis {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetXAxisBuilder {
+        MeasurementGetXAxisBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetXAxis`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetXAxisBuilder {
+    data: Option<Vec<f64>>,
+    units: Option<String>,
+    name: NullableField<String>,
+    description: NullableField<String>,
+    validators: NullableField<Vec<MeasurementGetXAxisValidators>>,
+    aggregations: NullableField<Vec<MeasurementGetXAxisAggregations>>,
+}
+
+impl MeasurementGetXAxisBuilder {
+    /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
+    pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Set the `units` field.
+    ///
+    /// Units of this axis.
+    pub fn units(mut self, value: impl Into<String>) -> Self {
+        self.units = Some(value.into());
+        self
+    }
+
+    /// Set the `name` field.
+    ///
+    /// Name of this axis.
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `name` to null.
+    pub fn name_null(mut self) -> Self {
+        self.name = NullableField::Null;
+        self
+    }
+
+    /// Set the `description` field.
+    ///
+    /// Description of this axis.
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `description` to null.
+    pub fn description_null(mut self) -> Self {
+        self.description = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
+    pub fn validators(mut self, value: impl Into<Vec<MeasurementGetXAxisValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
+    pub fn aggregations(mut self, value: impl Into<Vec<MeasurementGetXAxisAggregations>>) -> Self {
+        self.aggregations = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `aggregations` to null.
+    pub fn aggregations_null(mut self) -> Self {
+        self.aggregations = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetXAxis, String> {
+        Ok(MeasurementGetXAxis {
+            data: self.data.unwrap_or_default(),
+            units: self.units,
+            name: self.name,
+            description: self.description,
+            validators: self.validators,
+            aggregations: self.aggregations,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetYAxisValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl MeasurementGetYAxisValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetYAxisValidatorsBuilder {
+        MeasurementGetYAxisValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetYAxisValidators`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetYAxisValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl MeasurementGetYAxisValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetYAxisValidators, String> {
+        Ok(MeasurementGetYAxisValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetYAxisAggregationsValidators {
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub outcome: Outcome,
+    /// Comparison operator used for validation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub operator: Option<String>,
+    /// Expected value for comparison. Type depends on measurement type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub expected_value: Option<serde_json::Value>,
+    /// Human-readable expression string for display.
+    pub expression: String,
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub is_decisive: Option<bool>,
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub is_expression_only: bool,
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub analytics_expression: Option<String>,
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub has_custom_expression: bool,
+}
+
+impl MeasurementGetYAxisAggregationsValidators {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetYAxisAggregationsValidatorsBuilder {
+        MeasurementGetYAxisAggregationsValidatorsBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetYAxisAggregationsValidators`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetYAxisAggregationsValidatorsBuilder {
+    outcome: Option<Outcome>,
+    operator: Option<String>,
+    expected_value: Option<serde_json::Value>,
+    expression: Option<String>,
+    is_decisive: Option<bool>,
+    is_expression_only: Option<bool>,
+    analytics_expression: Option<String>,
+    has_custom_expression: Option<bool>,
+}
+
+impl MeasurementGetYAxisAggregationsValidatorsBuilder {
+    /// Set the `outcome` field.
+    ///
+    /// Validation result: PASS, FAIL, or UNSET.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `operator` field.
+    ///
+    /// Comparison operator used for validation.
+    pub fn operator(mut self, value: impl Into<String>) -> Self {
+        self.operator = Some(value.into());
+        self
+    }
+
+    /// Set the `expected_value` field.
+    ///
+    /// Expected value for comparison. Type depends on measurement type.
+    pub fn expected_value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.expected_value = Some(value.into());
+        self
+    }
+
+    /// Set the `expression` field.
+    ///
+    /// Human-readable expression string for display.
+    pub fn expression(mut self, value: impl Into<String>) -> Self {
+        self.expression = Some(value.into());
+        self
+    }
+
+    /// Set the `is_decisive` field.
+    ///
+    /// Whether this validator is decisive (if it fails, measurement fails). False for marginal/warning validators.
+    pub fn is_decisive(mut self, value: impl Into<bool>) -> Self {
+        self.is_decisive = Some(value.into());
+        self
+    }
+
+    /// Set the `is_expression_only` field.
+    ///
+    /// True if validator only has expression (no structured operator/expected_value).
+    pub fn is_expression_only(mut self, value: impl Into<bool>) -> Self {
+        self.is_expression_only = Some(value.into());
+        self
+    }
+
+    /// Set the `analytics_expression` field.
+    ///
+    /// Synthetic expression from operator+expected_value for analytics tooltip. Null if expression-only.
+    pub fn analytics_expression(mut self, value: impl Into<String>) -> Self {
+        self.analytics_expression = Some(value.into());
+        self
+    }
+
+    /// Set the `has_custom_expression` field.
+    ///
+    /// True if user provided a custom expression (shown in italic with analytics tooltip).
+    pub fn has_custom_expression(mut self, value: impl Into<bool>) -> Self {
+        self.has_custom_expression = Some(value.into());
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetYAxisAggregationsValidators, String> {
+        Ok(MeasurementGetYAxisAggregationsValidators {
+            outcome: self.outcome
+                .ok_or_else(|| "missing required field: outcome".to_string())?,
+            operator: self.operator,
+            expected_value: self.expected_value,
+            expression: self.expression
+                .ok_or_else(|| "missing required field: expression".to_string())?,
+            is_decisive: self.is_decisive,
+            is_expression_only: self.is_expression_only
+                .ok_or_else(|| "missing required field: is_expression_only".to_string())?,
+            analytics_expression: self.analytics_expression,
+            has_custom_expression: self.has_custom_expression
+                .ok_or_else(|| "missing required field: has_custom_expression".to_string())?,
+        })
+    }
+}
+
+/// Aggregation result with computed value and optional validators.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetYAxisAggregations {
+    /// Unique identifier for the aggregation.
+    pub id: String,
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    #[serde(rename = "type")]
+    pub r#type: String,
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub outcome: Option<Outcome>,
+    /// Computed aggregation value. Type depends on aggregation type.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub value: Option<serde_json::Value>,
+    /// Unit of measurement for the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub unit: NullableField<String>,
+    /// Validators applied to the aggregated value.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<MeasurementGetYAxisAggregationsValidators>>,
+}
+
+impl MeasurementGetYAxisAggregations {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetYAxisAggregationsBuilder {
+        MeasurementGetYAxisAggregationsBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetYAxisAggregations`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetYAxisAggregationsBuilder {
+    id: Option<String>,
+    r#type: Option<String>,
+    outcome: Option<Outcome>,
+    value: Option<serde_json::Value>,
+    unit: NullableField<String>,
+    validators: NullableField<Vec<MeasurementGetYAxisAggregationsValidators>>,
+}
+
+impl MeasurementGetYAxisAggregationsBuilder {
+    /// Set the `id` field.
+    ///
+    /// Unique identifier for the aggregation.
+    pub fn id(mut self, value: impl Into<String>) -> Self {
+        self.id = Some(value.into());
+        self
+    }
+
+    /// Set the `type` field.
+    ///
+    /// Aggregation type (e.g., MIN, MAX, MEAN, RANGE, STD_DEV).
+    pub fn r#type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Set the `outcome` field.
+    ///
+    /// Aggregation validation result: PASS, FAIL, UNSET, or null if no validators.
+    pub fn outcome(mut self, value: impl Into<Outcome>) -> Self {
+        self.outcome = Some(value.into());
+        self
+    }
+
+    /// Set the `value` field.
+    ///
+    /// Computed aggregation value. Type depends on aggregation type.
+    pub fn value(mut self, value: impl Into<serde_json::Value>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Set the `unit` field.
+    ///
+    /// Unit of measurement for the aggregated value.
+    pub fn unit(mut self, value: impl Into<String>) -> Self {
+        self.unit = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `unit` to null.
+    pub fn unit_null(mut self) -> Self {
+        self.unit = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators applied to the aggregated value.
+    pub fn validators(mut self, value: impl Into<Vec<MeasurementGetYAxisAggregationsValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetYAxisAggregations, String> {
+        Ok(MeasurementGetYAxisAggregations {
+            id: self.id
+                .ok_or_else(|| "missing required field: id".to_string())?,
+            r#type: self.r#type
+                .ok_or_else(|| "missing required field: type".to_string())?,
+            outcome: self.outcome,
+            value: self.value,
+            unit: self.unit,
+            validators: self.validators,
+        })
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MeasurementGetYAxis {
+    /// Array of numeric data points for this axis.
+    #[serde(default)]
+    pub data: Vec<f64>,
+    /// Units of this axis.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub units: Option<String>,
+    /// Name of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub name: NullableField<String>,
+    /// Description of this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub description: NullableField<String>,
+    /// Validators for this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub validators: NullableField<Vec<MeasurementGetYAxisValidators>>,
+    /// Aggregations computed over this axis.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub aggregations: NullableField<Vec<MeasurementGetYAxisAggregations>>,
+}
+
+impl MeasurementGetYAxis {
+    /// Create a builder for this type.
+    pub fn builder() -> MeasurementGetYAxisBuilder {
+        MeasurementGetYAxisBuilder::default()
+    }
+}
+
+/// Builder for [`MeasurementGetYAxis`].
+#[derive(Debug, Default)]
+pub struct MeasurementGetYAxisBuilder {
+    data: Option<Vec<f64>>,
+    units: Option<String>,
+    name: NullableField<String>,
+    description: NullableField<String>,
+    validators: NullableField<Vec<MeasurementGetYAxisValidators>>,
+    aggregations: NullableField<Vec<MeasurementGetYAxisAggregations>>,
+}
+
+impl MeasurementGetYAxisBuilder {
+    /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
+    pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Set the `units` field.
+    ///
+    /// Units of this axis.
+    pub fn units(mut self, value: impl Into<String>) -> Self {
+        self.units = Some(value.into());
+        self
+    }
+
+    /// Set the `name` field.
+    ///
+    /// Name of this axis.
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `name` to null.
+    pub fn name_null(mut self) -> Self {
+        self.name = NullableField::Null;
+        self
+    }
+
+    /// Set the `description` field.
+    ///
+    /// Description of this axis.
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `description` to null.
+    pub fn description_null(mut self) -> Self {
+        self.description = NullableField::Null;
+        self
+    }
+
+    /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
+    pub fn validators(mut self, value: impl Into<Vec<MeasurementGetYAxisValidators>>) -> Self {
+        self.validators = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `validators` to null.
+    pub fn validators_null(mut self) -> Self {
+        self.validators = NullableField::Null;
+        self
+    }
+
+    /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
+    pub fn aggregations(mut self, value: impl Into<Vec<MeasurementGetYAxisAggregations>>) -> Self {
+        self.aggregations = NullableField::Value(value.into());
+        self
+    }
+
+    /// Explicitly set `aggregations` to null.
+    pub fn aggregations_null(mut self) -> Self {
+        self.aggregations = NullableField::Null;
+        self
+    }
+
+    /// Build the struct. Returns an error message if required fields are missing.
+    pub fn build(self) -> std::result::Result<MeasurementGetYAxis, String> {
+        Ok(MeasurementGetYAxis {
+            data: self.data.unwrap_or_default(),
+            units: self.units,
+            name: self.name,
+            description: self.description,
+            validators: self.validators,
+            aggregations: self.aggregations,
+        })
+    }
+}
+
+/// Validator result with outcome and comparison details.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MeasurementGetDataSeriesValidators {
     /// Validation result: PASS, FAIL, or UNSET.
     pub outcome: Outcome,
@@ -18145,16 +21239,22 @@ impl MeasurementGetDataSeriesAggregationsBuilder {
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct MeasurementGetDataSeries {
+    /// Array of numeric data points for this axis.
     #[serde(default)]
     pub data: Vec<f64>,
+    /// Units of this axis.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub units: Option<String>,
+    /// Name of this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub name: NullableField<String>,
+    /// Description of this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub description: NullableField<String>,
+    /// Validators for this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub validators: NullableField<Vec<MeasurementGetDataSeriesValidators>>,
+    /// Aggregations computed over this axis.
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
     pub aggregations: NullableField<Vec<MeasurementGetDataSeriesAggregations>>,
 }
@@ -18179,18 +21279,24 @@ pub struct MeasurementGetDataSeriesBuilder {
 
 impl MeasurementGetDataSeriesBuilder {
     /// Set the `data` field.
+    ///
+    /// Array of numeric data points for this axis.
     pub fn data(mut self, value: impl Into<Vec<f64>>) -> Self {
         self.data = Some(value.into());
         self
     }
 
     /// Set the `units` field.
+    ///
+    /// Units of this axis.
     pub fn units(mut self, value: impl Into<String>) -> Self {
         self.units = Some(value.into());
         self
     }
 
     /// Set the `name` field.
+    ///
+    /// Name of this axis.
     pub fn name(mut self, value: impl Into<String>) -> Self {
         self.name = NullableField::Value(value.into());
         self
@@ -18203,6 +21309,8 @@ impl MeasurementGetDataSeriesBuilder {
     }
 
     /// Set the `description` field.
+    ///
+    /// Description of this axis.
     pub fn description(mut self, value: impl Into<String>) -> Self {
         self.description = NullableField::Value(value.into());
         self
@@ -18215,6 +21323,8 @@ impl MeasurementGetDataSeriesBuilder {
     }
 
     /// Set the `validators` field.
+    ///
+    /// Validators for this axis.
     pub fn validators(mut self, value: impl Into<Vec<MeasurementGetDataSeriesValidators>>) -> Self {
         self.validators = NullableField::Value(value.into());
         self
@@ -18227,6 +21337,8 @@ impl MeasurementGetDataSeriesBuilder {
     }
 
     /// Set the `aggregations` field.
+    ///
+    /// Aggregations computed over this axis.
     pub fn aggregations(mut self, value: impl Into<Vec<MeasurementGetDataSeriesAggregations>>) -> Self {
         self.aggregations = NullableField::Value(value.into());
         self
@@ -18343,6 +21455,14 @@ pub struct MeasurementGetResponse {
     pub aggregations: NullableField<Vec<MeasurementGetAggregations>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub measured_value: Option<serde_json::Value>,
+    /// X axis of a multi-dimensional measurement. Null when it was created without one: its points are then read by index. Absent on other measurements.
+    #[serde(default, skip_serializing_if = "nullable_is_absent")]
+    pub x_axis: NullableField<MeasurementGetXAxis>,
+    /// Y axis series of a multi-dimensional measurement, in the order they were sent. Absent on other measurements.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub y_axis: Option<Vec<MeasurementGetYAxis>>,
+    /// Use x_axis and y_axis instead. The same series as one list: the X axis first when there is one, then the Y series.
+    #[deprecated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub data_series: Option<Vec<MeasurementGetDataSeries>>,
     #[serde(default, skip_serializing_if = "nullable_is_absent")]
